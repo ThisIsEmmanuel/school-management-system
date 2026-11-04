@@ -1,8 +1,9 @@
-# Binaries
+# Compiled programs (the leading / means "only in this folder", so cmd/server is NOT ignored)
 *.exe
 *.test
-server
-main
+/server
+/main
+/school-api
 
 # Environment files (never commit real secrets)
 .env
