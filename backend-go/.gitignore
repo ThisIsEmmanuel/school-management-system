@@ -1,0 +1,16 @@
+# Binaries
+*.exe
+*.test
+server
+main
+
+# Environment files (never commit real secrets)
+.env
+
+# Keys
+*.pem
+*.key
+
+# Editor
+.vscode/
+.idea/

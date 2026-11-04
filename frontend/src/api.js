@@ -10,12 +10,14 @@ async function request(path, { method = 'GET', body, token } = {}) {
     body: body ? JSON.stringify(body) : undefined
   });
 
-  const data = await res.json().catch(() => ({}));
+  const payload = await res.json().catch(() => ({}));
 
   if (!res.ok) {
-    throw new Error(data.error || 'Something went wrong');
+    throw new Error(payload.error || 'Something went wrong');
   }
-  return data;
+
+  // The backend wraps every successful response as { data, error }.
+  return payload.data !== undefined ? payload.data : payload;
 }
 
 export const api = {
@@ -50,5 +52,8 @@ export const api = {
   addTimetableEntry: (token, payload) => request('/timetable', { method: 'POST', body: payload, token }),
 
   getAnnouncements: (token) => request('/announcements', { token }),
-  postAnnouncement: (token, payload) => request('/announcements', { method: 'POST', body: payload, token })
+  postAnnouncement: (token, payload) => request('/announcements', { method: 'POST', body: payload, token }),
+
+  // New: all four dashboard totals in one request
+  getStats: (token) => request('/stats', { token })
 };
