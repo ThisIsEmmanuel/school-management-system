@@ -30,7 +30,7 @@ func Connect(ctx context.Context, databaseURL string) (*pgxpool.Pool, error) {
 		return nil, fmt.Errorf("create database pool: %w", err)
 	}
 
-	// In Docker the database can take a few seconds to start, so try a few times.
+	// PostgreSQL may take a few seconds to become reachable, so try a few times.
 	var pingErr error
 	for attempt := 1; attempt <= 5; attempt++ {
 		pingCtx, cancel := context.WithTimeout(ctx, 3*time.Second)

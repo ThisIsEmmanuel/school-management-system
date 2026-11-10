@@ -43,7 +43,7 @@ func run() error {
 		return err
 	}
 
-	// ctx is cancelled when the program receives Ctrl+C or a "docker stop" signal.
+	// ctx is cancelled when the program receives Ctrl+C or an operating-system shutdown signal.
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 

@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { api } from '../api.js';
@@ -10,12 +11,13 @@ export default function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  if (auth) return <Navigate to="/" replace />;
+  if (auth?.user) return <Navigate to="/" replace />;
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
     setLoading(true);
+
     try {
       const data = await api.login(email, password);
       login(data.token, data.user);
@@ -53,7 +55,11 @@ export default function Login() {
 
           {error && <p className="error-text">{error}</p>}
 
-          <button type="submit" disabled={loading} style={{ width: '100%' }}>
+          <button
+            type="submit"
+            disabled={loading}
+            style={{ width: '100%' }}
+          >
             {loading ? 'Signing in…' : 'Sign in'}
           </button>
         </form>

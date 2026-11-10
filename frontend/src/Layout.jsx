@@ -12,7 +12,7 @@ export default function Layout() {
     }
   });
 
-  if (!auth) return <Navigate to="/login" replace />;
+  if (!auth || !auth.user) return <Navigate to="/login" replace />;
 
   const { user } = auth;
 
@@ -59,7 +59,7 @@ export default function Layout() {
           <div className="brand">
             <div className="brand-mark">BA</div>
             <div className="brand-name">Brightfield Academy</div>
-            <div className="brand-sub">{getPortalLabel(user.role)}</div>
+            <div className="brand-sub">{getPortalLabel(user?.role)}</div>
           </div>
           <button
             type="button"
@@ -73,7 +73,7 @@ export default function Layout() {
 
         <ul className="nav-list">
           {links
-            .filter((l) => l.roles.includes(user.role))
+            .filter((l) => user?.role && l.roles.includes(user.role))
             .map((l) => (
               <li key={l.to}>
                 <NavLink
@@ -91,7 +91,7 @@ export default function Layout() {
 
         <div className="sidebar-footer">
           <div className="user-info">
-            {user.full_name} ({user.role})
+            {user?.full_name} ({user?.role})
           </div>
           <button type="button" className="logout-btn" onClick={logout} title="Logout">
             {collapsed ? '↩' : 'Logout'}
